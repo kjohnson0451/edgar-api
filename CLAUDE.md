@@ -13,5 +13,5 @@
 - Never log an API key or its hash. Log the client's name.
 - `/healthz` and `/readyz` don't require an API key.
 - Prefer the standard library. `net/http/httputil` covers forwarding, and
-  `httptest` can stand in for `edgar-store`, which doesn't exist yet.
+  `httptest` can stand in for `edgar-store` in tests.
 - Relevant ADRs: 0011, 0012, 0013.

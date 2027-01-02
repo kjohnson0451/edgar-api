@@ -4,8 +4,8 @@ Go service in Edgar Pipeline that lets clients outside the cluster read filing
 data. It checks an API key, forwards the request to `edgar-store`, and returns
 the response unchanged.
 
-`edgar-store` doesn't exist yet. Until it does, the filing endpoints and
-`/readyz` return 503.
+`edgar-store` doesn't serve the filing endpoints yet. Until it does, they
+return its 404.
 
 ## Endpoints
 
@@ -16,7 +16,8 @@ the response unchanged.
 | `GET /healthz` | No | 200 if the process is up |
 | `GET /readyz` | No | 200 if `edgar-store`'s `/healthz` returns 200, otherwise 503 |
 
-`edgar-store` defines the filters and response format.
+`edgar-store` defines the filters and response format. Its errors are passed
+through too, such as a 404 for an unknown filing.
 
 `edgar-api` adds these responses, with the reason in `detail`:
 
